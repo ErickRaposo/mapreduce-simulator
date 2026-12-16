@@ -1,0 +1,70 @@
+services:
+  coordinator:
+    build: .
+    container_name: mapreduce-coordinator
+    command: uvicorn src.coordinator.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      COORDINATOR_HOST: "0.0.0.0"
+      COORDINATOR_PORT: "8000"
+      DATA_DIR: "/app/data"
+      OUTPUT_DIR: "/app/output"
+      CHUNK_SIZE_BYTES: "${CHUNK_SIZE_BYTES:-524288}"
+      NUM_REDUCERS: "${NUM_REDUCERS:-6}"
+      HEARTBEAT_INTERVAL: "${HEARTBEAT_INTERVAL:-1.0}"
+      HEARTBEAT_TIMEOUT: "${HEARTBEAT_TIMEOUT:-3.5}"
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+    networks:
+      - mapreduce-net
+
+  worker-1:
+    build: .
+    container_name: mapreduce-worker-1
+    command: python -m src.worker.client
+    depends_on:
+      - coordinator
+    environment:
+      WORKER_ID: "worker-1"
+      COORDINATOR_URL: "http://coordinator:8000"
+      HEARTBEAT_INTERVAL: "${HEARTBEAT_INTERVAL:-1.0}"
+      POLL_INTERVAL: "${POLL_INTERVAL:-0.2}"
+      SIMULATE_WORK_MS: "${SIMULATE_WORK_MS:-0}"
+    networks:
+      - mapreduce-net
+
+  worker-2:
+    build: .
+    container_name: mapreduce-worker-2
+    command: python -m src.worker.client
+    depends_on:
+      - coordinator
+    environment:
+      WORKER_ID: "worker-2"
+      COORDINATOR_URL: "http://coordinator:8000"
+      HEARTBEAT_INTERVAL: "${HEARTBEAT_INTERVAL:-1.0}"
+      POLL_INTERVAL: "${POLL_INTERVAL:-0.2}"
+      SIMULATE_WORK_MS: "${SIMULATE_WORK_MS:-0}"
+    networks:
+      - mapreduce-net
+
+  worker-3:
+    build: .
+    container_name: mapreduce-worker-3
+    command: python -m src.worker.client
+    depends_on:
+      - coordinator
+    environment:
+      WORKER_ID: "worker-3"
+      COORDINATOR_URL: "http://coordinator:8000"
+      HEARTBEAT_INTERVAL: "${HEARTBEAT_INTERVAL:-1.0}"
+      POLL_INTERVAL: "${POLL_INTERVAL:-0.2}"
+      SIMULATE_WORK_MS: "${SIMULATE_WORK_MS:-0}"
+    networks:
+      - mapreduce-net
+
+networks:
+  mapreduce-net:
+    driver: bridge
