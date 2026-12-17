@@ -4,10 +4,10 @@ Trabalho Final da disciplina de **Sistemas Distribuídos** — Faculdade de Comp
 **Professor Avaliador:** Dr. Diego Nunes Molinos
 
 ### Integrantes
-- Pedro da Costa Aguiar (`vegosteb`)
-- Heitor Borges Resende (`HeitorBrgs`)
-- Erick Antunes Raposo (`ErickRaposo`)
-- Karen Kristine Ferreira Muniz (`KarenkMuniz`)
+- Pedro da Costa Aguiar
+- Heitor Borges Resende
+- Erick Antunes Raposo
+- Karen Kristine Ferreira Muniz
 
 ---
 
